@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manu-मित्रा | Digital Heritage Platform</title>
+
+<style>
+:root {
+    --cream: #f8f3e9;
+    --paper: #fffdf8;
+    --maroon: #641e2b;
+    --dark: #32151c;
+    --gold: #b58a45;
+    --text: #342b27;
+    --muted: #776b62;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: var(--paper);
+    border-bottom: 1px solid #e9dcc8;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 15px #32151c0b;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--maroon);
+    letter-spacing: .5px;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 560px;
+    padding: 110px 20px 95px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at top, #8a39401a, transparent 65%),
+        linear-gradient(135deg, #f8f3e9, #efe3cf);
+    border-bottom: 1px solid #e7d8bf;
+}
+
+.tag {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid #d5b77d;
+    border-radius: 30px;
+    color: var(--maroon);
+    background: #fffaf0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--maroon);
+}
+
+.description {
+    max-width: 680px;
+    margin: auto;
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.main-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.main-button {
+    display: inline-block;
+    padding: 15px 25px;
+    background: var(--maroon);
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+    border: 1px solid var(--maroon);
+}
+
+.main-button:hover {
+    background: var(--dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #641e2b30;
+}
+
+.secondary-button {
+    background: transparent;
+    color: var(--maroon);
+}
+
+.secondary-button:hover {
+    color: white;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    text-align: center;
+    padding: 75px 20px 35px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    color: var(--maroon);
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    font-family: Arial, sans-serif;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.gold-line {
+    width: 65px;
+    height: 3px;
+    background: var(--gold);
+    margin: 18px auto;
+}
+
+/* TOOL CARDS */
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 1120px;
+    padding: 0 25px;
+    margin: 0 auto 75px;
+}
+
+.service-card {
+    background: var(--paper);
+    border: 1px solid #e7d8c1;
+    padding: 35px 27px;
+    border-radius: 12px;
+    text-align: center;
+    transition: .3s;
+    box-shadow: 0 5px 20px #32151c08;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 35px #32151c13;
+}
+
+.service-icon {
+    font-size: 46px;
+    margin-bottom: 22px;
+}
+
+.service-card h3 {
+    font-size: 21px;
+    color: var(--maroon);
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.card-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--maroon);
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.card-link:hover {
+    color: var(--gold);
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1120px;
+    padding: 0 25px;
+    margin: 0 auto 85px;
+}
+
+.feature {
+    background: #efe4d2;
+    border: 1px solid #e4d1b3;
+    padding: 28px;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.feature:hover {
+    background: var(--paper);
+    transform: translateY(-4px);
+}
+
+.feature-icon {
+    font-size: 30px;
+}
+
+.feature h3 {
+    color: var(--maroon);
+    margin: 15px 0 10px;
+    font-size: 19px;
+}
+
+.feature p {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 65px 25px;
+}
+
+.about h2 {
+    font-size: 32px;
+    margin-bottom: 18px;
+    color: #e5c58c;
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    font-family: Arial, sans-serif;
+    color: #e0d4cb;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 27px 15px;
+    background: #241116;
+    color: #d6c5b7;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 16px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 75px 20px;
+    }
+
+    .main-actions {
+        flex-direction: column;
+        max-width: 350px;
+        margin: 30px auto 0;
+    }
+
+    .main-button {
+        text-align: center;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📜 Manu-मित्रा</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/recognition">Recognition Test</a>
+        <a href="/converter">Three Script Converter</a>
+        <a href="/keyboard">Virtual Keyboard</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <div class="tag">
+        ✨ PRESERVING INDIA'S WRITTEN HERITAGE
+    </div>
+
+    <h1>
+        Preserving the Past.<br>
+        <span>Digitizing the Future.</span>
+    </h1>
+
+    <p class="description">
+        Explore the world of historical Indian scripts.
+        Transform handwritten manuscripts into digital text
+        and connect ancient writing traditions with modern technology.
+    </p>
+
+    <div class="main-actions">
+        <a href="/recognition" class="main-button">
+            Start Recognition →
+        </a>
+
+        <a href="/converter" class="main-button secondary-button">
+            Explore Script Converter →
+        </a>
+
+        <a href="/keyboard" class="main-button">
+            Open Virtual Keyboard →
+        </a>
+    </div>
+
+</section>
+
+<section class="section-heading">
+    <h2>Our Digital Tools</h2>
+    <div class="gold-line"></div>
+    <p>Discover the tools of the Manu-मित्रा platform.</p>
+</section>
+
+<section class="services">
+
+    <div class="service-card">
+        <div class="service-icon">📜</div>
+
+        <h3>Modi Lipi Recognition</h3>
+
+        <p>
+            Upload a Modi manuscript image and
+            explore handwritten text recognition
+            and digital conversion.
+        </p>
+
+        <a href="/recognition" class="card-link">
+            Open Recognition Test →
+        </a>
+    </div>
+
+    <div class="service-card">
+        <div class="service-icon">🔤</div>
+
+        <h3>Three Script Converter</h3>
+
+        <p>
+            Explore script conversion between
+            Modi, Grantha and Brahmi using
+            our digital conversion tool.
+        </p>
+
+        <a href="/converter" class="card-link">
+            Open Converter →
+        </a>
+    </div>
+
+    <div class="service-card">
+        <div class="service-icon">⌨️</div>
+
+        <h3>Virtual Keyboard</h3>
+
+        <p>
+            Explore and type characters using
+            the virtual keyboard for three
+            historical Indian scripts.
+        </p>
+
+        <a href="/keyboard" class="card-link">
+            Open Virtual Keyboard →
+        </a>
+    </div>
+
+</section>
+
+<section class="section-heading">
+    <h2>Why Manu-मित्रा?</h2>
+    <div class="gold-line"></div>
+    <p>Technology inspired by India's historical writing traditions.</p>
+</section>
+
+<section class="features">
+
+    <div class="feature">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Recognition</h3>
+        <p>
+            Explore digital recognition
+            of historical handwritten documents.
+        </p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">🌐</div>
+        <h3>Multiple Languages</h3>
+        <p>
+            Support for English, Marathi
+            and Hindi text workflows.
+        </p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">📝</div>
+        <h3>Digital Text Editing</h3>
+        <p>
+            Work with extracted text
+            and organize digital content.
+        </p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">📚</div>
+        <h3>Historical Scripts</h3>
+        <p>
+            Discover Modi, Grantha
+            and Brahmi writing traditions.
+        </p>
+    </div>
+
+</section>
+
+<section class="about">
+    <h2>Our Mission</h2>
+
+    <p>
+        Manu-मित्रा aims to connect India's
+        rich manuscript heritage with modern
+        digital technology, helping preserve
+        historical writing traditions for future generations.
+    </p>
+</section>
+
+<footer>
+    © 2026 Manu-मित्रा. Preserving Heritage Through Technology. ❤️
+</footer>
+
+</body>
+</html>

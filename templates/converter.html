@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Script Converter - Manu-मित्रा</title>
+
+<style>
+:root {
+    --cream: #f8f3e9;
+    --paper: #fffdf8;
+    --maroon: #641e2b;
+    --dark: #32151c;
+    --gold: #b58a45;
+    --text: #342b27;
+    --muted: #776b62;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: var(--paper);
+    border-bottom: 1px solid #e9dcc8;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 15px #32151c0b;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--maroon);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 75px 20px 45px;
+    background:
+        radial-gradient(ellipse at top, #8a39401a, transparent 65%),
+        linear-gradient(135deg, #f8f3e9, #efe3cf);
+}
+
+.tag {
+    display: inline-block;
+    color: var(--maroon);
+    background: #fffaf0;
+    border: 1px solid #d5b77d;
+    padding: 10px 20px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+    font-size: 13px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 60px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: var(--dark);
+}
+
+h1 span {
+    color: var(--maroon);
+}
+
+.description {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 680px;
+    margin: auto;
+}
+
+/* SCRIPT LABELS */
+
+.script-list {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.script-item {
+    background: var(--paper);
+    color: var(--maroon);
+    border: 1px solid #e5d5bb;
+    padding: 10px 19px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* CONVERTER */
+
+.converter-box {
+    max-width: 900px;
+    margin: 20px auto 75px;
+    padding: 38px;
+    background: var(--paper);
+    border: 1px solid #e5d5bb;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px #32151c10;
+}
+
+.box-heading {
+    text-align: center;
+    color: var(--maroon);
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    color: var(--maroon);
+    font-weight: bold;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+textarea, select {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #d8c6a9;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+    margin-bottom: 25px;
+    outline: none;
+}
+
+textarea {
+    min-height: 155px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+textarea:focus, select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px #b58a4520;
+}
+
+textarea::placeholder {
+    color: #9b9085;
+}
+
+select {
+    cursor: pointer;
+}
+
+select option {
+    background: white;
+    color: var(--text);
+}
+
+/* BUTTONS */
+
+.action-button {
+    background: var(--maroon);
+    color: white;
+    padding: 14px 27px;
+    border: 1px solid var(--maroon);
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.action-button:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px #641e2b25;
+}
+
+.action-button:disabled {
+    opacity: .55;
+    cursor: wait;
+    transform: none;
+}
+
+.clear-button {
+    background: transparent;
+    color: var(--maroon);
+}
+
+.clear-button:hover {
+    color: white;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+#status {
+    min-height: 24px;
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+/* OUTPUT */
+
+.output-area {
+    background: #f8f3e9;
+    border: 1px solid #e5d5bb;
+    padding: 24px;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+.output-area h3 {
+    color: var(--maroon);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 17px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 28px;
+    color: #d6c5b7;
+    background: #241116;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 55px 18px 35px;
+    }
+
+    .converter-box {
+        margin: 10px 15px 50px;
+        padding: 22px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group button {
+        width: 100%;
+    }
+
+    .script-list {
+        gap: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📜 Manu-मित्रा</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/recognition">Recognition Test</a>
+        <a href="/converter">Three Script Converter</a>
+        <a href="/keyboard">Virtual Keyboard</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <div class="tag">✨ HISTORICAL SCRIPT CONVERSION</div>
+
+    <h1>
+        Three Script<br>
+        <span>Converter</span>
+    </h1>
+
+    <p class="description">
+        Convert text into three historical Indian scripts:
+        Modi, Grantha and Brahmi.
+        Enter your text and select your target script.
+    </p>
+
+    <div class="script-list">
+        <div class="script-item">📜 Modi Lipi</div>
+        <div class="script-item">✍️ Grantha</div>
+        <div class="script-item">🏛️ Brahmi</div>
+    </div>
+
+</section>
+
+<main class="converter-box">
+
+    <h2 class="box-heading">✦ Text Conversion Studio ✦</h2>
+
+    <label for="inputText">Enter Your Text</label>
+
+    <textarea
+        id="inputText"
+        placeholder="Type or paste your text here..."
+    ></textarea>
+
+    <label for="scriptName">Select Target Script</label>
+
+    <select id="scriptName">
+        <option value="modi">Modi Lipi</option>
+        <option value="grantha">Grantha Script</option>
+        <option value="brahmi">Brahmi Script</option>
+    </select>
+
+    <div class="button-group">
+        <button
+            class="action-button"
+            id="convertButton"
+            type="button"
+        >
+            Convert Text →
+        </button>
+
+        <button
+            class="action-button clear-button"
+            id="clearButton"
+            type="button"
+        >
+            Clear All
+        </button>
+    </div>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <div class="output-area">
+
+        <h3>📝 Converted Output</h3>
+
+        <textarea
+            id="outputText"
+            placeholder="Your converted text will appear here..."
+            readonly
+        ></textarea>
+
+        <div class="button-group">
+            <button
+                class="action-button"
+                id="copyButton"
+                type="button"
+            >
+                📋 Copy Output
+            </button>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 Manu-मित्रा. Preserving Heritage Through Technology. ❤️
+</footer>
+
+<script>
+const inputText = document.getElementById("inputText");
+const scriptName = document.getElementById("scriptName");
+const outputText = document.getElementById("outputText");
+
+const convertButton = document.getElementById("convertButton");
+const clearButton = document.getElementById("clearButton");
+const copyButton = document.getElementById("copyButton");
+const status = document.getElementById("status");
+
+convertButton.addEventListener("click", async function () {
+
+    const text = inputText.value.trim();
+
+    if (!text) {
+        status.textContent = "Please enter some text first.";
+        return;
+    }
+
+    convertButton.disabled = true;
+    convertButton.textContent = "Converting...";
+    status.textContent = "Converting your text...";
+
+    try {
+
+        const response = await fetch("/convert", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                text: text,
+                script_name: scriptName.value
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Conversion failed.");
+        }
+
+        outputText.value = data.result || "";
+
+        status.textContent = "Conversion completed successfully!";
+
+    } catch (error) {
+
+        status.textContent = "Error: " + error.message;
+
+    } finally {
+
+        convertButton.disabled = false;
+        convertButton.textContent = "Convert Text →";
+    }
+
+});
+
+clearButton.addEventListener("click", function () {
+
+    inputText.value = "";
+    outputText.value = "";
+    status.textContent = "";
+
+    inputText.focus();
+
+});
+
+copyButton.addEventListener("click", async function () {
+
+    if (!outputText.value.trim()) {
+        status.textContent = "There is no converted text to copy.";
+        return;
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(outputText.value);
+        status.textContent = "Output copied successfully!";
+
+    } catch (error) {
+
+        outputText.focus();
+        outputText.select();
+
+        status.textContent = "Please copy the selected text manually.";
+    }
+
+});
+</script>
+
+</body>
+</html>

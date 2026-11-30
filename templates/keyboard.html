@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manu-मित्रा - Virtual Keyboard</title>
+
+<style>
+:root {
+    --cream: #f8f3e9;
+    --cream-dark: #eee4d3;
+    --maroon: #541c2b;
+    --maroon-dark: #35101c;
+    --gold: #b18a45;
+    --gold-light: #d7bd83;
+    --text: #382b27;
+    --muted: #806e61;
+    --white: #fffdf8;
+    --border: #dfd0b8;
+    --shadow: 0 8px 25px rgba(65, 32, 28, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 20px;
+    background: var(--cream);
+    color: var(--text);
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 28px;
+    padding: 30px 15px;
+    background: var(--maroon);
+    color: var(--white);
+    border-radius: 18px;
+    border-bottom: 5px solid var(--gold);
+    box-shadow: var(--shadow);
+}
+
+header h1 {
+    color: var(--gold-light);
+    font-size: clamp(30px, 5vw, 43px);
+    margin: 0 0 10px;
+    letter-spacing: 1px;
+}
+
+header h2 {
+    font-size: 23px;
+    margin: 0 0 10px;
+    font-weight: normal;
+}
+
+header p {
+    color: #e8d9c4;
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+nav a {
+    color: var(--maroon);
+    text-decoration: none;
+    padding: 10px 17px;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+nav a:hover,
+nav a.active {
+    background: var(--maroon);
+    color: var(--white);
+    border-color: var(--maroon);
+}
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 23px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+}
+
+.panel h3 {
+    color: var(--maroon);
+    margin-top: 0;
+    font-size: 21px;
+}
+
+.panel p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+select, textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--cream);
+    color: var(--text);
+    font-size: 17px;
+    font-family: Arial, sans-serif;
+}
+
+select:focus, textarea:focus {
+    outline: 2px solid var(--gold);
+    border-color: var(--gold);
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+    font-size: 27px;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+.mode-switch, .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 17px 0;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid var(--gold);
+    background: var(--cream);
+    color: var(--maroon);
+    border-radius: 9px;
+    padding: 12px 17px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    transition: 0.2s;
+}
+
+button:hover,
+button.active {
+    background: var(--maroon);
+    color: var(--white);
+    border-color: var(--maroon);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.controls button {
+    background: var(--maroon);
+    color: var(--white);
+    border-color: var(--maroon);
+}
+
+.controls button:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--maroon-dark);
+}
+
+.section-title {
+    color: var(--maroon);
+    margin-top: 25px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+}
+
+.consonants, .keyboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+    gap: 11px;
+    margin-top: 15px;
+}
+
+.key {
+    min-height: 82px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-bottom: 3px solid var(--gold);
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.key:hover:not(:disabled) {
+    background: var(--maroon);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.roman {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.key:hover:not(:disabled) .roman {
+    color: var(--gold-light);
+}
+
+.glyph {
+    font-size: 29px;
+    line-height: 1.5;
+}
+
+.status {
+    color: var(--maroon);
+    min-height: 22px;
+    margin-top: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 20px 10px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 12px;
+    }
+
+    header {
+        padding: 25px 12px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .mode-switch button {
+        flex: 1;
+    }
+
+    .controls button {
+        flex: 1;
+    }
+
+    .consonants, .keyboard {
+        grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+        gap: 8px;
+    }
+
+    .key {
+        min-height: 72px;
+        padding: 5px;
+    }
+
+    .glyph {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1>Manu-मित्रा</h1>
+    <h2>Three Script Virtual Keyboard</h2>
+    <p>Write in Modi, Grantha and Brahmi</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/recognition">Recognition</a>
+    <a href="/converter">Converter</a>
+    <a href="/keyboard" class="active">Keyboard</a>
+</nav>
+
+<div class="panel">
+    <h3>01. Select Script</h3>
+
+    <select id="scriptSelect">
+        <option value="modi">Modi Lipi</option>
+        <option value="grantha">Grantha Script</option>
+        <option value="brahmi">Brahmi Script</option>
+    </select>
+
+    <h3 style="margin-top:25px;">02. Select Keyboard Style</h3>
+
+    <div class="mode-switch">
+        <button type="button" id="beginnerBtn" class="active">
+            Beginner Mode
+        </button>
+
+        <button type="button" id="professionalBtn">
+            Professional Mode
+        </button>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>03. Your Text</h3>
+
+    <textarea id="output"
+        placeholder="Your selected script characters will appear here..."></textarea>
+
+    <div class="controls">
+        <button type="button" onclick="addSpace()">Space</button>
+        <button type="button" onclick="backspace()">Backspace</button>
+        <button type="button" onclick="clearText()">Clear</button>
+        <button type="button" onclick="copyText()">Copy Text</button>
+    </div>
+
+    <div class="status" id="status"></div>
+</div>
+
+<div class="panel" id="beginnerPanel">
+    <h3>04. Beginner Keyboard - Barakhadi</h3>
+    <p>
+        Select a consonant to view its Barakhadi in the selected script.
+        Click any character to add it to your text.
+    </p>
+
+    <div id="consonantGroups"></div>
+
+    <h3 class="section-title" id="selectedTitle">
+        Select a consonant
+    </h3>
+
+    <div class="keyboard" id="barakhadi"></div>
+
+    <h3 class="section-title">Independent Vowels</h3>
+    <div class="keyboard" id="vowels"></div>
+</div>
+
+<div class="panel hidden" id="professionalPanel">
+    <h3>04. Professional Keyboard</h3>
+    <p>Select a character directly to insert it into your text.</p>
+
+    <h3 class="section-title">Vowels</h3>
+    <div class="keyboard" id="professionalVowels"></div>
+
+    <h3 class="section-title">Consonants</h3>
+    <div class="keyboard" id="professionalConsonants"></div>
+</div>
+
+<footer>
+    Manu-मित्रा | Preserving Heritage Through Technology
+</footer>
+
+</div>
+
+<script>
+const vowels = [
+    ["a"], ["ā"], ["i"], ["ī"], ["u"], ["ū"],
+    ["ṛ"], ["e"], ["ai"], ["o"], ["au"], ["aṃ"], ["aḥ"]
+];
+
+const vowelSuffixes = [
+    ["a"], ["ā"], ["i"], ["ī"], ["u"], ["ū"],
+    ["ṛ"], ["e"], ["ai"], ["o"], ["au"], ["aṃ"], ["aḥ"]
+];
+
+const consonantGroups = [
+    { name: "Ka-varga", letters: ["ka", "kha", "ga", "gha", "ṅa"] },
+    { name: "Ca-varga", letters: ["ca", "cha", "ja", "jha", "ña"] },
+    { name: "Ṭa-varga", letters: ["ṭa", "ṭha", "ḍa", "ḍha", "ṇa"] },
+    { name: "Ta-varga", letters: ["ta", "tha", "da", "dha", "na"] },
+    { name: "Pa-varga", letters: ["pa", "pha", "ba", "bha", "ma"] },
+    { name: "Other consonants", letters: ["ya", "ra", "la", "va", "śa", "ṣa", "sa", "ha"] }
+];
+
+let selectedConsonant = null;
+let currentMode = "beginner";
+let currentScript = "modi";
+let loadVersion = 0;
+
+const output = document.getElementById("output");
+const statusBox = document.getElementById("status");
+
+async function convertCharacter(roman) {
+    const response = await fetch("/convert", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            text: roman,
+            script_name: currentScript
+        })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || "Conversion failed");
+    }
+
+    return data.result;
+}
+
+function addCharacter(character) {
+    const start = output.selectionStart;
+    const end = output.selectionEnd;
+
+    output.value =
+        output.value.slice(0, start) +
+        character +
+        output.value.slice(end);
+
+    const newPosition = start + character.length;
+    output.focus();
+    output.setSelectionRange(newPosition, newPosition);
+}
+
+async function makeKeys(container, items, version) {
+    container.innerHTML = "";
+
+    for (const item of items) {
+        if (version !== loadVersion) return;
+
+        const roman = item[0];
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "key";
+        button.disabled = true;
+
+        const romanLabel = document.createElement("span");
+        romanLabel.className = "roman";
+        romanLabel.textContent = roman;
+
+        const glyph = document.createElement("span");
+        glyph.className = "glyph";
+        glyph.textContent = "...";
+
+        button.append(romanLabel, glyph);
+
+        let convertedCharacter = "";
+
+        button.addEventListener("click", () => {
+            if (!convertedCharacter) return;
+
+            addCharacter(convertedCharacter);
+            statusBox.textContent = "Character added!";
+        });
+
+        container.appendChild(button);
+
+        try {
+            const character = await convertCharacter(roman);
+
+            if (version !== loadVersion) return;
+
+            convertedCharacter = character;
+            glyph.textContent = character;
+            button.disabled = false;
+
+        } catch (error) {
+            glyph.textContent = "?";
+            statusBox.textContent = error.message;
+        }
+    }
+}
+
+async function showBarakhadi(consonant) {
+    selectedConsonant = consonant;
+
+    document.getElementById("selectedTitle").textContent =
+        consonant + " - Barakhadi";
+
+    const base = consonant.slice(0, -1);
+
+    const items = vowelSuffixes.map(([suffix]) => [base + suffix]);
+
+    await makeKeys(
+        document.getElementById("barakhadi"),
+        items,
+        loadVersion
+    );
+}
+
+async function buildConsonantGroups(version) {
+    const container = document.getElementById("consonantGroups");
+    container.innerHTML = "";
+
+    for (const group of consonantGroups) {
+        if (version !== loadVersion) return;
+
+        const heading = document.createElement("h4");
+        heading.className = "section-title";
+        heading.textContent = group.name;
+        container.appendChild(heading);
+
+        const row = document.createElement("div");
+        row.className = "consonants";
+        container.appendChild(row);
+
+        for (const roman of group.letters) {
+            if (version !== loadVersion) return;
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "key";
+            button.disabled = true;
+
+            const romanLabel = document.createElement("span");
+            romanLabel.className = "roman";
+            romanLabel.textContent = roman;
+
+            const glyph = document.createElement("span");
+            glyph.className = "glyph";
+            glyph.textContent = "...";
+
+            button.append(romanLabel, glyph);
+
+            button.addEventListener("click", () => {
+                showBarakhadi(roman);
+            });
+
+            row.appendChild(button);
+
+            try {
+                const character = await convertCharacter(roman);
+
+                if (version !== loadVersion) return;
+
+                glyph.textContent = character;
+                button.disabled = false;
+
+            } catch (error) {
+                glyph.textContent = "?";
+                statusBox.textContent = error.message;
+            }
+        }
+    }
+}
+
+function addSpace() {
+    addCharacter(" ");
+}
+
+function backspace() {
+    const start = output.selectionStart;
+    const end = output.selectionEnd;
+
+    if (start !== end) {
+        output.value = output.value.slice(0, start) + output.value.slice(end);
+        output.setSelectionRange(start, start);
+    } else if (start > 0) {
+        const before = Array.from(output.value.slice(0, start));
+        before.pop();
+        const newBefore = before.join("");
+
+        output.value = newBefore + output.value.slice(end);
+        output.setSelectionRange(newBefore.length, newBefore.length);
+    }
+
+    output.focus();
+}
+
+function clearText() {
+    output.value = "";
+    output.focus();
+}
+
+async function copyText() {
+    try {
+        await navigator.clipboard.writeText(output.value);
+        statusBox.textContent = "Text copied successfully!";
+    } catch {
+        statusBox.textContent = "Copy failed. Please copy manually.";
+    }
+}
+
+async function loadKeyboard() {
+    currentScript = document.getElementById("scriptSelect").value;
+    const version = ++loadVersion;
+
+    statusBox.textContent = "Loading keyboard...";
+
+    if (currentMode === "beginner") {
+        await buildConsonantGroups(version);
+
+        if (version !== loadVersion) return;
+
+        await makeKeys(
+            document.getElementById("vowels"),
+            vowels,
+            version
+        );
+
+        if (version !== loadVersion) return;
+
+        if (selectedConsonant) {
+            await showBarakhadi(selectedConsonant);
+        } else {
+            document.getElementById("barakhadi").innerHTML = "";
+        }
+    } else {
+        const consonants = consonantGroups
+            .flatMap(group => group.letters)
+            .map(letter => [letter]);
+
+        await makeKeys(
+            document.getElementById("professionalVowels"),
+            vowels,
+            version
+        );
+
+        if (version !== loadVersion) return;
+
+        await makeKeys(
+            document.getElementById("professionalConsonants"),
+            consonants,
+            version
+        );
+    }
+
+    if (version === loadVersion) {
+        statusBox.textContent = "Keyboard loaded.";
+    }
+}
+
+function setMode(mode) {
+    currentMode = mode;
+
+    document.getElementById("beginnerPanel")
+        .classList.toggle("hidden", mode !== "beginner");
+
+    document.getElementById("professionalPanel")
+        .classList.toggle("hidden", mode !== "professional");
+
+    document.getElementById("beginnerBtn")
+        .classList.toggle("active", mode === "beginner");
+
+    document.getElementById("professionalBtn")
+        .classList.toggle("active", mode === "professional");
+
+    loadKeyboard();
+}
+
+document.getElementById("beginnerBtn").addEventListener(
+    "click", () => setMode("beginner")
+);
+
+document.getElementById("professionalBtn").addEventListener(
+    "click", () => setMode("professional")
+);
+
+document.getElementById("scriptSelect").addEventListener(
+    "change", loadKeyboard
+);
+
+loadKeyboard();
+</script>
+
+</body>
+</html>

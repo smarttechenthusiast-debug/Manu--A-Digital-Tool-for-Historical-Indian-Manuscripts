@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+app_backup.py
+app_pre_meeting_backup.py
+manuscriptmate_mapper_backup.py
+manuscriptmate_mapper_before_ra_fix.py
+index_before_page_split.html
+test.jpg
+test_padded.png
+test_upscaled.png
+/image
+/git

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recognition - Manu-मित्रा</title>
+
+<style>
+:root {
+    --cream: #f8f3e9;
+    --paper: #fffdf8;
+    --maroon: #641e2b;
+    --dark: #32151c;
+    --gold: #b58a45;
+    --text: #342b27;
+    --muted: #776b62;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: var(--paper);
+    border-bottom: 1px solid #e9dcc8;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 15px #32151c0b;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--maroon);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 40px;
+    background:
+        radial-gradient(ellipse at top, #8a39401a, transparent 65%),
+        linear-gradient(135deg, #f8f3e9, #efe3cf);
+}
+
+.tag {
+    display: inline-block;
+    color: var(--maroon);
+    background: #fffaf0;
+    border: 1px solid #d5b77d;
+    padding: 10px 20px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+    font-size: 13px;
+    letter-spacing: .5px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 60px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: var(--dark);
+}
+
+h1 span {
+    color: var(--maroon);
+}
+
+.description {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+.upload-box {
+    max-width: 850px;
+    margin: 15px auto 75px;
+    padding: 42px 35px;
+    border: 1px solid #e5d5bb;
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: 0 12px 35px #32151c10;
+}
+
+.upload-icon {
+    font-size: 55px;
+    margin-bottom: 18px;
+}
+
+.upload-box h2 {
+    margin-bottom: 14px;
+    color: var(--maroon);
+    font-family: Georgia, serif;
+    font-size: 27px;
+}
+
+.upload-box p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.upload-button,
+.action-button {
+    display: inline-block;
+    background: var(--maroon);
+    color: white;
+    padding: 14px 26px;
+    border: 1px solid var(--maroon);
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.upload-button:hover,
+.action-button:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px #641e2b25;
+}
+
+.action-button:disabled {
+    opacity: .55;
+    cursor: wait;
+    transform: none;
+}
+
+#fileName {
+    margin-top: 20px;
+    color: var(--maroon);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.status {
+    min-height: 22px;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.result-card {
+    margin-top: 32px;
+    padding: 25px;
+    border: 1px solid #e5d5bb;
+    border-radius: 12px;
+    background: #f8f3e9;
+    text-align: left;
+}
+
+.result-card h3 {
+    color: var(--maroon);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.result-card p {
+    margin-bottom: 15px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 160px;
+    resize: vertical;
+    padding: 16px;
+    border: 1px solid #d8c6a9;
+    border-radius: 8px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+    line-height: 1.8;
+    outline: none;
+}
+
+textarea:focus,
+select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px #b58a4520;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8c6a9;
+    border-radius: 8px;
+    background: white;
+    color: var(--text);
+    font-size: 15px;
+    margin: 8px 0 15px;
+}
+
+.section-label {
+    display: block;
+    font-weight: bold;
+    color: var(--maroon);
+    margin: 15px 0 8px;
+}
+
+.ai-card {
+    margin-top: 30px;
+    padding: 28px 25px;
+    border: 1px solid #d5b77d;
+    border-radius: 12px;
+    background: #fffaf0;
+    text-align: left;
+}
+
+.ai-card h2 {
+    color: var(--maroon);
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.ai-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 28px;
+    color: #d6c5b7;
+    background: #241116;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 50px 18px 30px;
+    }
+
+    .upload-box {
+        margin: 10px 15px 55px;
+        padding: 28px 18px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .actions button,
+    .upload-button {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📜 Manu-मित्रा</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/recognition">Recognition Test</a>
+        <a href="/converter">Three Script Converter</a>
+        <a href="/keyboard">Virtual Keyboard</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="tag">✨ AI DOCUMENT RECOGNITION</div>
+
+    <h1>
+        Modi Lipi<br>
+        <span>Recognition Test</span>
+    </h1>
+
+    <p class="description">
+        Upload your Modi Lipi manuscript image.
+        Extract text using OCR, create a Marathi transcription
+        with AI, and translate it into other languages.
+    </p>
+</section>
+
+<div class="upload-box">
+
+    <div class="upload-icon">📜</div>
+
+    <h2>Modi Lipi OCR</h2>
+
+    <p>
+        Upload a clear Modi manuscript image.
+        Shivalipi will extract the recognized text.
+    </p>
+
+    <p>
+        Maximum 100 words per result.
+        Please proofread OCR output before AI processing.
+    </p>
+
+    <label for="document" class="upload-button">
+        📂 Choose Manuscript Image
+    </label>
+
+    <input
+        type="file"
+        id="document"
+        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+    >
+
+    <div id="fileName" aria-live="polite"></div>
+
+    <div class="actions">
+        <button
+            class="action-button"
+            id="ocrButton"
+            type="button"
+            disabled
+        >
+            Start Modi OCR →
+        </button>
+    </div>
+
+    <p class="status" id="ocrStatus" role="status" aria-live="polite"></p>
+
+    <!-- OCR RESULT -->
+    <div class="result-card">
+
+        <h3>📝 1. Recognized Text (Devanagari)</h3>
+
+        <p>
+            This is the raw text extracted from the manuscript.
+            You can manually correct it.
+        </p>
+
+        <textarea
+            id="ocrText"
+            placeholder="OCR result will appear here..."
+            aria-label="OCR result"
+        ></textarea>
+
+        <div class="actions">
+            <button class="action-button" id="copyOcrButton" type="button">
+                📋 Copy OCR Text
+            </button>
+        </div>
+    </div>
+
+    <!-- AI TRANSCRIPTION -->
+    <div class="ai-card">
+
+        <h2>🤖 2. AI Marathi Transcription</h2>
+
+        <p>
+            AI will process the OCR text and prepare a Marathi
+            Devanagari transcription. Uncertain words should be
+            marked instead of guessed.
+        </p>
+
+        <div class="actions">
+            <button class="action-button" id="transcribeButton" type="button">
+                ✨ Generate Marathi Transcription
+            </button>
+        </div>
+
+        <p class="status" id="transcribeStatus" role="status" aria-live="polite"></p>
+
+        <label class="section-label" for="marathiText">
+            AI Marathi Transcription Result
+        </label>
+
+        <textarea
+            id="marathiText"
+            placeholder="AI Marathi transcription will appear here..."
+        ></textarea>
+
+        <div class="actions">
+            <button class="action-button" id="copyMarathiButton" type="button">
+                📋 Copy Marathi Text
+            </button>
+        </div>
+
+    </div>
+
+    <!-- TRANSLATION -->
+    <div class="ai-card">
+
+        <h2>🌍 3. Language Translation</h2>
+
+        <p>
+            Translate the Marathi transcription into your selected
+            language using AI.
+        </p>
+
+        <label class="section-label" for="targetLanguage">
+            Select Target Language
+        </label>
+
+        <select id="targetLanguage">
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Kannada">Kannada</option>
+            <option value="Telugu">Telugu</option>
+            <option value="Tamil">Tamil</option>
+            <option value="Gujarati">Gujarati</option>
+            <option value="Bengali">Bengali</option>
+            <option value="Punjabi">Punjabi</option>
+            <option value="Sanskrit">Sanskrit</option>
+        </select>
+
+        <div class="actions">
+            <button class="action-button" id="translateButton" type="button">
+                🌐 Translate Text
+            </button>
+        </div>
+
+        <p class="status" id="translateStatus" role="status" aria-live="polite"></p>
+
+        <label class="section-label" for="translatedText">
+            Translation Result
+        </label>
+
+        <textarea
+            id="translatedText"
+            placeholder="Translated text will appear here..."
+        ></textarea>
+
+        <div class="actions">
+            <button class="action-button" id="copyTranslationButton" type="button">
+                📋 Copy Translation
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Manu-मित्रा. Preserving Heritage Through Technology. ❤️
+</footer>
+
+<script>
+const documentInput = document.getElementById("document");
+const fileName = document.getElementById("fileName");
+
+const ocrButton = document.getElementById("ocrButton");
+const ocrText = document.getElementById("ocrText");
+const ocrStatus = document.getElementById("ocrStatus");
+
+const transcribeButton = document.getElementById("transcribeButton");
+const marathiText = document.getElementById("marathiText");
+const transcribeStatus = document.getElementById("transcribeStatus");
+
+const translateButton = document.getElementById("translateButton");
+const targetLanguage = document.getElementById("targetLanguage");
+const translatedText = document.getElementById("translatedText");
+const translateStatus = document.getElementById("translateStatus");
+
+documentInput.addEventListener("change", function () {
+    const file = this.files && this.files[0];
+
+    fileName.textContent = file ? "Selected: " + file.name : "";
+    ocrButton.disabled = !file;
+
+    ocrStatus.textContent = "";
+});
+
+
+// 1. OCR PROCESSING
+ocrButton.addEventListener("click", async function () {
+    const file = documentInput.files && documentInput.files[0];
+
+    if (!file) {
+        ocrStatus.textContent = "Please choose an image first.";
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("image", file);
+
+    ocrButton.disabled = true;
+    ocrButton.textContent = "Recognizing...";
+
+    ocrStatus.textContent = "OCR is processing your manuscript...";
+
+    try {
+        const response = await fetch("/ocr", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "OCR failed.");
+        }
+
+        ocrText.value = data.result || "";
+
+        // Clear old AI results after new OCR
+        marathiText.value = "";
+        translatedText.value = "";
+
+        ocrStatus.textContent =
+            "OCR completed. Please proofread the result.";
+
+    } catch (error) {
+        ocrStatus.textContent = "OCR error: " + error.message;
+
+    } finally {
+        ocrButton.disabled = false;
+        ocrButton.textContent = "Start Modi OCR →";
+    }
+});
+
+
+// COMMON AI REQUEST FUNCTION
+async function runAI(payload) {
+    const response = await fetch("/ai-analyze", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || "AI processing failed.");
+    }
+
+    if (!data.result) {
+        throw new Error("AI returned an empty result.");
+    }
+
+    return data.result;
+}
+
+
+// 2. MARATHI TRANSCRIPTION
+transcribeButton.addEventListener("click", async function () {
+    const text = ocrText.value.trim();
+
+    if (!text) {
+        transcribeStatus.textContent =
+            "Please run OCR or enter OCR text first.";
+        return;
+    }
+
+    transcribeButton.disabled = true;
+    transcribeButton.textContent = "AI is processing...";
+
+    transcribeStatus.textContent =
+        "AI is preparing Marathi transcription. Please wait...";
+
+    try {
+        const result = await runAI({
+            text: text,
+            task: "transcribe"
+        });
+
+        marathiText.value = result;
+        translatedText.value = "";
+
+        transcribeStatus.textContent =
+            "Marathi transcription completed. Please review it carefully.";
+
+    } catch (error) {
+        transcribeStatus.textContent =
+            "Transcription error: " + error.message;
+
+    } finally {
+        transcribeButton.disabled = false;
+        transcribeButton.textContent =
+            "✨ Generate Marathi Transcription";
+    }
+});
+
+
+// 3. TRANSLATION
+translateButton.addEventListener("click", async function () {
+    // Prefer AI Marathi transcription.
+    // If it is empty, use the editable OCR text.
+    const text = (
+        marathiText.value.trim() || ocrText.value.trim()
+    );
+
+    if (!text) {
+        translateStatus.textContent =
+            "Please generate or enter Marathi text first.";
+        return;
+    }
+
+    translateButton.disabled = true;
+    translateButton.textContent = "Translating...";
+
+    translateStatus.textContent =
+        "AI is translating the text. Please wait...";
+
+    try {
+        const result = await runAI({
+            text: text,
+            task: "translate",
+            target_language: targetLanguage.value
+        });
+
+        translatedText.value = result;
+
+        translateStatus.textContent =
+            "Translation completed. Please review the result.";
+
+    } catch (error) {
+        translateStatus.textContent =
+            "Translation error: " + error.message;
+
+    } finally {
+        translateButton.disabled = false;
+        translateButton.textContent = "🌐 Translate Text";
+    }
+});
+
+
+// COPY FUNCTION
+async function copyText(textarea, statusElement, label) {
+    if (!textarea.value.trim()) {
+        statusElement.textContent = "There is no text to copy yet.";
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(textarea.value);
+        statusElement.textContent = label + " copied successfully.";
+
+    } catch (error) {
+        textarea.focus();
+        textarea.select();
+
+        statusElement.textContent =
+            "Text selected. Press Ctrl+C to copy manually.";
+    }
+}
+
+document.getElementById("copyOcrButton").addEventListener("click", function () {
+    copyText(ocrText, ocrStatus, "OCR text");
+});
+
+document.getElementById("copyMarathiButton").addEventListener("click", function () {
+    copyText(marathiText, transcribeStatus, "Marathi text");
+});
+
+document.getElementById("copyTranslationButton").addEventListener("click", function () {
+    copyText(translatedText, translateStatus, "Translation");
+});
+</script>
+
+</body>
+</html>
